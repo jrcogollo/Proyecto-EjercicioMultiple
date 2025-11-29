@@ -9,6 +9,7 @@ nltk.download('punkt_tab')
 
 st.title('Consumir sitio web y contar palabras')
 valorTexto = st.text_input("Ingrese URL a consumir", "")
+todasLasPalabrasJuntas = ""
 
 try:
 
@@ -35,12 +36,7 @@ try:
     todasLasPalabrasJuntas = separador.join(parrafos_texto)
 
     print(todasLasPalabrasJuntas)
-    if st.button('Consumir Sitio Web'):
-        #st.success(f'El resultado de la suma es: **{suma}**')
-        st.write(f'Consumiendo el sitio web: ... {valorTexto}')
-        st.write("---")
-        st.write("---")
-        st.write(f'Todas las palabras recuperadas juntas: ... {todasLasPalabrasJuntas}')
+    
 
     todasLasPalabrasJuntasTokenizadas = nltk.word_tokenize(todasLasPalabrasJuntas, language = 'spanish')
     print(todasLasPalabrasJuntasTokenizadas)
@@ -53,3 +49,9 @@ except:
 
 
 
+if st.button('Consumir Sitio Web'):
+        #st.success(f'El resultado de la suma es: **{suma}**')
+        st.write(f'Consumiendo el sitio web: ... {valorTexto}')
+        st.write("---")
+        st.write("---")
+        st.write(f'Todas las palabras recuperadas juntas: ... {todasLasPalabrasJuntas}')
